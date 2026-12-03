@@ -7,6 +7,7 @@ final class AgentErrorMessageCatalog {
     private static final Map<String, String> MESSAGES = Map.ofEntries(
             Map.entry("AGENT_PROJECT_NOT_FOUND", "未找到您有权访问的匹配项目，请检查项目名称或编号。"),
             Map.entry("AGENT_PROJECT_REFERENCE_NOT_FOUND", "未找到当前账号可查询的匹配项目。请确认项目编号或名称后再试。"),
+            Map.entry("AGENT_OPERATION_PROJECT_NOT_FOUND", "部分比较项目未在当前可分析范围内找到。经营对比仅包含有权查看、审批完成且未关闭、未处于立项中或立项未通过的项目，请确认项目名称和状态后再试。"),
             Map.entry("AGENT_PROJECT_REFERENCE_AMBIGUOUS", "匹配到多个项目，暂时无法确定你要查看哪一个。请补充准确的项目编号或完整名称。"),
             Map.entry("AGENT_PROJECT_ARCHIVE_TOO_LARGE", "该项目档案数据量较大，请指定要查看的部分。"),
             Map.entry("AGENT_TOOL_INVALID_INPUT", "暂时无法识别本次查询条件，请换一种说法后重试。"),
@@ -20,7 +21,7 @@ final class AgentErrorMessageCatalog {
             Map.entry("AGENT_QUERY_OPERATOR_INVALID", "暂不支持当前筛选方式，请换一种筛选条件表达。"),
             Map.entry("AGENT_QUERY_VALUE_INVALID", "筛选条件的取值格式不正确，请检查后重试。"),
             Map.entry("AGENT_QUERY_TOO_COMPLEX", "查询条件过于复杂，请减少筛选、分组或统计条件。"),
-            Map.entry("AGENT_QUERY_INVALID_REQUEST", "我已识别到这是项目统计查询，但查询条件格式不完整。请明确统计方式，例如“按项目状态分组统计数量”，或补充具体时间范围。"),
+            Map.entry("AGENT_QUERY_INVALID_REQUEST", "本次未能正确生成查询条件，请重新发送原问题。若仍失败，请将本轮执行编号提供给管理员排查。"),
             Map.entry("AGENT_QUERY_UNAVAILABLE", "当前项目查询能力暂时不可用。你可以先说明项目名称、状态、类型或时间范围，我会按支持的条件重新查询。"),
             Map.entry("AGENT_BOARD_QUERY_UNAVAILABLE", "当前看板查询工具暂时不可用，请稍后重试。"),
             Map.entry("AGENT_TIMEZONE_INVALID", "无法识别指定时区，请使用例如 Asia/Shanghai 的标准时区名称。"),

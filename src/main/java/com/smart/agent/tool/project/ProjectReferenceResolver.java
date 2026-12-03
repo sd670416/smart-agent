@@ -48,9 +48,9 @@ public class ProjectReferenceResolver {
                         "Resolved project is outside trusted scope");
             // Validate the business response too: a fuzzy match must not become an exact selection.
             if (projectId != null && !(trustedId ? projectId.equals(id)
-                    : projectId.equals(code) || projectId.equals(name))
-                    || projectCode != null && !projectCode.equals(code)
-                    || projectName != null && !projectName.equals(name)) continue;
+                    : projectId.equalsIgnoreCase(code) || projectId.equalsIgnoreCase(name))
+                    || projectCode != null && !projectCode.equalsIgnoreCase(code)
+                    || projectName != null && !projectName.equalsIgnoreCase(name)) continue;
             Reference reference = new Reference(id, code, name);
             if (matches.stream().noneMatch(item -> item.projectId().equals(id))) matches.add(reference);
         }

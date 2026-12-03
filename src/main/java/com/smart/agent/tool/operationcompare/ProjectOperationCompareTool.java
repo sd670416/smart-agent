@@ -51,7 +51,15 @@ public class ProjectOperationCompareTool implements AgentTool<ProjectOperationCo
                 throw invalid("请补充每个项目的准确名称或编号");
             if (item.projectId() != null && !context.canAccessProject(item.projectId()))
                 throw new AgentException("AGENT_TOOL_PROJECT_FORBIDDEN", HttpStatus.FORBIDDEN, "所选比较项目不在当前可查看范围内");
-            var matches = projects.resolve(context, item.projectId(), item.projectCode(), item.projectName());
+            List<ProjectReferenceResolver.Reference> matches;
+            try {
+                matches = projects.resolve(context, item.projectId(), item.projectCode(), item.projectName());
+            } catch (AgentException exception) {
+                if ("AGENT_PROJECT_REFERENCE_NOT_FOUND".equals(exception.code()))
+                    throw new AgentException("AGENT_OPERATION_PROJECT_NOT_FOUND", HttpStatus.NOT_FOUND,
+                            "Comparison project is not in the eligible accessible scope");
+                throw exception;
+            }
             if (matches.size() > 1) return new ClarificationPrompt("第" + (i + 1) + "个比较项目有多个匹配，请确认准确项目编号：",
                     "PROJECT_REFERENCE", matches.stream().limit(5).map(p -> new ClarificationPrompt.Option("project:" + p.projectId(),
                             p.projectName() + "（编号：" + p.projectCode() + "）", "PROJECT_OPERATION")).toList());

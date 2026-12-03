@@ -30,7 +30,7 @@ public class MaterialPriceQueryTool implements AgentTool<MaterialPriceQueryInput
     @Override public String argumentsSchemaJson() {
         return """
             {"type":"object","properties":{
-              "materialName":{"type":"string","description":"必填，材料名称包含匹配；只填材料名，不含规格、排序等指令。不明确先追问"},
+              "materialName":{"type":"string","description":"材料名称包含匹配；明确查询全部材料时省略，不传空字符串或全部材料作为名称；未说明材料范围先追问"},
               "specification":{"type":"string","description":"可选，精确规格。不填写表示所有规格，不得擅自补充"},
               "unit":{"type":"string","description":"可选，精确单位"},
               "projectId":{"type":"string","description":"真实项目ID，不是项目编号"},
@@ -42,7 +42,7 @@ public class MaterialPriceQueryTool implements AgentTool<MaterialPriceQueryInput
               "sortDirection":{"type":"string","description":"只允许asc或desc，默认asc升序"},
               "page":{"type":"integer","description":"最小1，默认1，改变排序回第一页"},
               "pageSize":{"type":"integer","description":"1到100，默认20，通过翻页查看全部记录"}
-            },"required":["materialName"],"additionalProperties":false}
+            },"additionalProperties":false}
             """;
     }
     @Override public Object execute(MaterialPriceQueryInput input, ToolContext context) {

@@ -10,7 +10,6 @@ public record MaterialPriceQueryInput(String materialName, String specification,
         materialName = clean(materialName); specification = clean(specification); unit = clean(unit);
         projectId = clean(projectId); projectCode = clean(projectCode); projectName = clean(projectName);
         startDate = clean(startDate); endDate = clean(endDate);
-        if (materialName == null) throw new IllegalArgumentException("请先确认要查询的材料名称");
         sortBy = sortBy == null ? "signDate" : sortBy;
         sortDirection = sortDirection == null ? "asc" : sortDirection;
         if (!Set.of("signDate", "unitPrice").contains(sortBy) || !Set.of("asc", "desc").contains(sortDirection))
