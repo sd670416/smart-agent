@@ -15,7 +15,7 @@ public class MaterialPriceDomainContributor implements BusinessDomainContributor
                 || question.contains("历史") && question.contains("采购") && (question.contains("价") || question.contains("明细")));
     }
     @Override public BusinessDomainDescriptor descriptor() {
-        return new BusinessDomainDescriptor(CODE, "材料历史采购价格", List.of("materialPrice.query"),
+        return new BusinessDomainDescriptor(CODE, "采购材料清单、采购明细及历史价格", List.of("materialPrice.query"),
                 List.of(new DataScopeDescriptor("MATERIAL_CONTRACT_MENU", "材料合同菜单及可见项目范围", List.of("MENU", "PROJECT_MEMBER"))),
                 "REALTIME", TERMS);
     }

@@ -37,6 +37,9 @@ public class SmartBootMaterialPriceBusinessClient implements MaterialPriceBusine
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("projectIds", input.projectId() == null ? context.projectIds() : List.of(input.projectId()));
         body.put("materialName", input.materialName());
+        body.put("contractId", input.contractId());
+        body.put("contractName", input.contractName());
+        body.put("mode", input.mode());
         body.put("specification", input.specification());
         body.put("unit", input.unit());
         body.put("sortBy", input.sortBy());

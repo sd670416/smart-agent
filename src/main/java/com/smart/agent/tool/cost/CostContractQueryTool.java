@@ -19,6 +19,7 @@ public class CostContractQueryTool implements AgentTool<CostContractQueryInput,O
     @Override public ToolRisk risk(){return ToolRisk.L1;}
     @Override public Optional<String> projectId(CostContractQueryInput input){return Optional.empty();}
     @Override public String description(){return "实时查询审批完成的材料、劳务、机械、专业分包、其他支出合同。summary按类别全量统计合同数量、金额，all同时计算五类金额占比；detail合同明细分页。"
+            +"本工具只返回合同层信息，不返回合同内采购材料行。用户要采购了什么材料、材料名称清单、规格、数量、单价或材料明细，应使用materialPrice.query并继承已确认项目或材料合同；不能把材料问题改写成材料合同列表。"
             +"各来源分别校验菜单权限，all必须具备五类权限，缺失来源不得当零。任何类别的占比都必须source=all取完整分母；单类查询不返回全来源占比。金额是合同金额，不是实际付款。"
             +"仅支持项目创建日期范围，日期含义不明确先调用costContract.clarifyDate，不得猜测合同签订日期。项目名称精确匹配，同名先确认。"
             +"查看某一条时使用真实contractId及source组合，不得只用序号。每轮实时调用，不从历史结果计算。待办、已办、我发起使用approval。"
