@@ -2339,6 +2339,10 @@ public class ChatOrchestrator {
                             request.callId(), request.toolKey(), normalizedArguments, serializedResult));
                     emit(ChatEvent.toolResult(run.id(), traceId, request.toolKey()));
                 }
+                if (context.permissions().contains("ai:query:external-scoped")
+                        && result instanceof com.smart.agent.tool.project.ProjectQueryResult query) {
+                    emit(ChatEvent.businessDataset(run.id(), traceId, request.toolKey(), query));
+                }
                 if (result instanceof ClarificationPrompt prompt) {
                     if (OperationComparisonContextSupport.TOOL.equals(request.toolKey()) && "PROJECT_REFERENCE".equals(prompt.ambiguityType())) {
                         operationComparisonClarificationArguments = input.deepCopy();

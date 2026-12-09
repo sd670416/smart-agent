@@ -39,6 +39,35 @@ public record ChatEvent(
         return new ChatEvent("ai_debug", runId, traceId, null, code, null, null, data);
     }
 
+    static ChatEvent businessDataset(String runId, String traceId, String toolKey,
+            com.smart.agent.tool.project.ProjectQueryResult result) {
+        var columns = result.columns().stream().filter(column -> {
+            String key = column.key().toLowerCase(java.util.Locale.ROOT);
+            return !key.equals("id") && !key.endsWith("id") && !key.endsWith("ids");
+        }).toList();
+        var rows = result.rows().stream().map(source -> {
+            var row = new java.util.LinkedHashMap<String, Object>();
+            for (var column : columns) {
+                Object value = source.get(column.key());
+                if (value instanceof java.math.BigDecimal decimal) row.put(column.key(), decimal.toPlainString());
+                else if (value == null || value instanceof String || value instanceof Number || value instanceof Boolean
+                        || value instanceof java.time.temporal.TemporalAccessor || value instanceof java.util.Date) {
+                    row.put(column.key(), value);
+                }
+            }
+            return row;
+        }).toList();
+        var data = new java.util.LinkedHashMap<String, Object>();
+        data.put("columns", columns);
+        data.put("rows", rows);
+        data.put("mode", result.mode());
+        data.put("page", result.page());
+        data.put("pageSize", result.pageSize());
+        data.put("total", result.total());
+        data.put("hasNext", result.hasNext());
+        return new ChatEvent("business_dataset", runId, traceId, null, null, null, toolKey, data);
+    }
+
     static ChatEvent citation(String runId, String traceId, Map<String, Object> data) {
         return new ChatEvent("citation", runId, traceId, null, null, null, null, Map.copyOf(data));
     }
